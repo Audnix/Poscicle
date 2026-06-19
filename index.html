@@ -1,0 +1,352 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="POSICLE - Heladitos artesanales en bolsa en Managua, Nicaragua. Sabores tradicionales, precio accesible y frescura autentica.">
+  <meta name="keywords" content="heladitos, posicle, Managua, Nicaragua, helados artesanales, bolis, helado en bolsa">
+  <meta name="author" content="POSICLE Nicaragua">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#66281f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="POSICLE | El sabor que refresca Managua">
+  <meta property="og:description" content="Heladitos artesanales en bolsa con sabores tradicionales nicaraguenses. Frescos, accesibles y hechos con amor.">
+  <meta property="og:locale" content="es_NI">
+  <meta property="og:site_name" content="POSICLE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="POSICLE | El sabor que refresca Managua">
+  <meta name="twitter:description" content="Heladitos artesanales en bolsa - Managua, Nicaragua.">
+  <title>POSICLE | El sabor que refresca Managua</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <div id="loader" class="loader" role="status" aria-label="Cargando sitio">
+    <div class="heladito-loader" aria-hidden="true">
+      <div class="heladito-tie heladito-tie--top"></div>
+      <div class="heladito-body">
+        <div class="heladito-shine"></div>
+        <div class="heladito-face">
+          <span class="heladito-eye"></span>
+          <span class="heladito-eye"></span>
+          <span class="heladito-smile"></span>
+        </div>
+      </div>
+      <div class="heladito-tie heladito-tie--bottom"></div>
+    </div>
+    <p class="loader-text">Preparando frescura...</p>
+  </div>
+
+  <div class="scroll-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso de lectura">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <div class="custom-cursor__dot"></div>
+    <div class="custom-cursor__ring"></div>
+  </div>
+
+  <canvas id="iceParticles" class="ice-canvas" aria-hidden="true"></canvas>
+
+  <header class="header" id="header" role="banner">
+    <nav class="nav container" aria-label="Navegacion principal">
+      <a href="#inicio" class="nav__logo" aria-label="POSICLE - Inicio">
+        <div class="logo-placeholder" id="logoPlaceholder">
+          <span class="logo-placeholder__icon" aria-hidden="true">🍧</span>
+        </div>
+      </a>
+
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav__menu" id="navMenu" role="menubar">
+        <li role="none"><a href="#inicio" role="menuitem">Inicio</a></li>
+        <li role="none"><a href="#sabores" role="menuitem">Sabores</a></li>
+        <li role="none"><a href="#por-que" role="menuitem">¿Por qué?</a></li>
+        <li role="none"><a href="#nosotros" role="menuitem">Nosotros</a></li>
+        <li role="none"><a href="#estadisticas" role="menuitem">Datos</a></li>
+        <li role="none"><a href="#promociones" role="menuitem">Promos</a></li>
+        <li role="none"><a href="#experiencia" role="menuitem">Experiencia</a></li>
+        <li role="none"><a href="#testimonios" role="menuitem">Opiniones</a></li>
+        <li role="none"><a href="#contacto" role="menuitem" class="nav__cta">Contacto</a></li>
+      </ul>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema claro/oscuro" title="Modo oscuro / claro">
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__gradient"></div>
+        <div class="hero__orb hero__orb--1"></div>
+        <div class="hero__orb hero__orb--2"></div>
+        <div class="hero__orb hero__orb--3"></div>
+        <div class="hero__splash hero__splash--left"></div>
+        <div class="hero__splash hero__splash--right"></div>
+      </div>
+
+      <div class="hero__content container">
+        <div class="hero__badge" data-aos="fade-down">🇳🇮 Hecho en Managua</div>
+        <h1 class="hero__title" id="hero-title" data-aos="fade-up">
+          El sabor que <span class="text-gradient">refresca Managua</span>
+        </h1>
+        <p class="hero__subtitle" data-aos="fade-up" data-aos-delay="100">
+          Heladitos artesanales en bolsa con sabores tradicionales nicaragüenses.
+          Frescos, accesibles y listos para el calor.
+        </p>
+        <div class="hero__actions" data-aos="fade-up" data-aos-delay="200">
+          <a href="#sabores" class="btn btn--primary">Ver Sabores</a>
+          <a href="https://wa.me/50589746581?text=Hola%20POSICLE%2C%20quiero%20hacer%20un%20pedido" class="btn btn--glass" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
+        </div>
+        <div class="hero__price" data-aos="fade-up" data-aos-delay="300">
+          <span class="hero__price-tag">Desde</span>
+          <span class="hero__price-amount">C$10</span>
+          <span class="hero__price-note">- precio ampliamente aceptado</span>
+        </div>
+      </div>
+
+      <div class="hero__visual" data-aos="zoom-in" data-aos-delay="150" aria-hidden="true">
+        <div class="hero__heladito-card glass">
+          <div class="hero__logo-stage">
+            <img src="assets/logo.png" alt="" class="hero__logo-img">
+            <span class="hero__logo-spark hero__logo-spark--one"></span>
+            <span class="hero__logo-spark hero__logo-spark--two"></span>
+            <span class="hero__logo-spark hero__logo-spark--three"></span>
+          </div>
+          <p>5 sabores favoritos de Managua</p>
+        </div>
+      </div>
+
+      <a href="#sabores" class="hero__scroll" aria-label="Desplazarse hacia abajo"><span></span></a>
+    </section>
+
+    <section class="section sabores" id="sabores" aria-labelledby="sabores-title">
+      <div class="container">
+        <header class="section__header" data-aos="fade-up">
+          <span class="section__tag">Nuestros sabores</span>
+          <h2 class="section__title" id="sabores-title">Tradición en cada bolsa</h2>
+          <p class="section__desc">Los cinco sabores más populares según nuestra investigación de mercado en Managua.</p>
+        </header>
+
+        <div class="flavors-grid">
+          <article class="flavor-card" data-aos="fade-up" data-aos-delay="0">
+            <div class="flavor-card__inner">
+              <img src="https://i.pinimg.com/1200x/1d/e2/10/1de21066715de5777c376d59b60338e6.jpg" alt="Heladito sabor Cocoa" class="flavor-card__img">
+              <div class="flavor-card__content">
+                <h3>Cocoa</h3>
+                <p>Chocolate intenso y cremoso, el clásico favorito de toda la vida.</p>
+                <a href="https://wa.me/50589746581?text=Quiero%20pedir%20heladito%20Cocoa" class="btn btn--sm btn--primary" target="_blank" rel="noopener">Pedir ahora</a>
+              </div>
+            </div>
+          </article>
+          <article class="flavor-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="flavor-card__inner">
+              <img src="https://i.pinimg.com/1200x/af/80/0c/af800cfe2b1d542dfc88f47149caefc4.jpg" alt="Heladito sabor Maní" class="flavor-card__img">
+              <div class="flavor-card__content">
+                <h3>Maní</h3>
+                <p>Cremoso y con el toque salado del maní tostado.</p>
+                <a href="https://wa.me/50589746581?text=Quiero%20pedir%20heladito%20Man%C3%AD" class="btn btn--sm btn--primary" target="_blank" rel="noopener">Pedir ahora</a>
+              </div>
+            </div>
+          </article>
+          <article class="flavor-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="flavor-card__inner">
+              <img src="https://i.pinimg.com/1200x/81/e4/02/81e40242aed8c24a0bd104281b4d327d.jpg" alt="Heladito ensalada de frutas" class="flavor-card__img">
+              <div class="flavor-card__content">
+                <h3>Ensalada de Frutas</h3>
+                <p>Explosión tropical, refrescante y llena de color.</p>
+                <a href="https://wa.me/50589746581?text=Quiero%20pedir%20Ensalada%20de%20Frutas" class="btn btn--sm btn--primary" target="_blank" rel="noopener">Pedir ahora</a>
+              </div>
+            </div>
+          </article>
+          <article class="flavor-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="flavor-card__inner">
+              <img src="https://jacquelinehenriquez.com/wp-content/uploads/2016/07/helado-de-coco-web.jpg" alt="Heladito sabor Coco" class="flavor-card__img">
+              <div class="flavor-card__content">
+                <h3>Coco</h3>
+                <p>La dulzura cremosa del coco fresco para el calor.</p>
+                <a href="https://wa.me/50589746581?text=Quiero%20pedir%20heladito%20Coco" class="btn btn--sm btn--primary" target="_blank" rel="noopener">Pedir ahora</a>
+              </div>
+            </div>
+          </article>
+          <article class="flavor-card flavor-card--featured" data-aos="fade-up" data-aos-delay="200">
+            <div class="flavor-card__inner">
+              <div class="flavor-card__badge">Top ventas</div>
+              <img src="https://i.pinimg.com/1200x/62/9d/f4/629df4a761fe115af897df7d61edb959.jpg" alt="Heladito sabor Chicle" class="flavor-card__img">
+              <div class="flavor-card__content">
+                <h3>Chicle</h3>
+                <p>Dulce, nostálgico y divertido.</p>
+                <a href="https://wa.me/50589746581?text=Quiero%20pedir%20heladito%20Chicle" class="btn btn--sm btn--primary" target="_blank" rel="noopener">Pedir ahora</a>
+              </div>
+            </div>
+          </article>
+          <article class="flavor-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="flavor-card__inner">
+              <img src="https://i.ytimg.com/vi/qfggbQFzCIU/maxresdefault.jpg" alt="Heladito sabor Mango" class="flavor-card__img flavor-card__img--mango">
+              <div class="flavor-card__content">
+                <h3>Mango</h3>
+                <p>Sabor tropical, dulce y fresco — el favorito del verano.</p>
+                <a href="https://wa.me/50589746581?text=Quiero%20pedir%20heladito%20Mango" class="btn btn--sm btn--primary" target="_blank" rel="noopener">Pedir ahora</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section por-que" id="por-que" aria-labelledby="porque-title">
+      <div class="container">
+        <header class="section__header" data-aos="fade-up">
+          <span class="section__tag">Propuesta de valor</span>
+          <h2 class="section__title" id="porque-title">¿Por qué POSICLE?</h2>
+        </header>
+        <div class="benefits-grid">
+          <div class="benefit-card glass" data-aos="flip-left" data-aos-delay="0"><div class="benefit-card__icon" aria-hidden="true">👨‍🍳</div><h3>Artesanal</h3><p>Elaborados a mano con ingredientes seleccionados.</p></div>
+          <div class="benefit-card glass" data-aos="flip-left" data-aos-delay="80"><div class="benefit-card__icon" aria-hidden="true">💰</div><h3>Económico</h3><p>Precio accesible desde C$10.</p></div>
+          <div class="benefit-card glass" data-aos="flip-left" data-aos-delay="160"><div class="benefit-card__icon" aria-hidden="true">❄️</div><h3>Refrescante</h3><p>La solución perfecta para el calor intenso de Managua.</p></div>
+          <div class="benefit-card glass" data-aos="flip-left" data-aos-delay="240"><div class="benefit-card__icon" aria-hidden="true">🇳🇮</div><h3>Sabores tradicionales</h3><p>Recetas que forman parte del paladar nicaragüense.</p></div>
+          <div class="benefit-card glass" data-aos="flip-left" data-aos-delay="320"><div class="benefit-card__icon" aria-hidden="true">✓</div><h3>Calidad garantizada</h3><p>Procesos higiénicos y consistencia en cada lote.</p></div>
+          <div class="benefit-card glass" data-aos="flip-left" data-aos-delay="400"><div class="benefit-card__icon" aria-hidden="true">☀️</div><h3>Ideal para el calor</h3><p>Rápidos, fríos y deliciosos.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section nosotros" id="nosotros" aria-labelledby="nosotros-title">
+      <div class="container">
+        <header class="section__header" data-aos="fade-up">
+          <span class="section__tag">Nuestra esencia</span>
+          <h2 class="section__title" id="nosotros-title">Qué somos, misión, visión y valores</h2>
+          <p class="section__desc">POSICLE nace para refrescar Managua con heladitos artesanales accesibles, seguros y llenos de sabor nicaragüense.</p>
+        </header>
+        <div class="about-grid">
+          <article class="about-card about-card--wide glass" data-aos="fade-up"><span class="about-card__label">Qué somos</span><h3>Un emprendimiento nicaragüense</h3><p>POSICLE se dedica a la elaboración y comercialización de helados artesanales de bolsa. Nos caracterizamos por ofrecer productos refrescantes con ingredientes de calidad, sabores tradicionales y altos estándares de higiene, pensados para estudiantes, trabajadores y consumidores que buscan una opción económica y confiable.</p></article>
+          <article class="about-card glass" data-aos="fade-up" data-aos-delay="100"><span class="about-card__label">Misión</span><h3>Refrescar con calidad</h3><p>Brindar una experiencia refrescante y accesible mediante helados artesanales de bolsa elaborados con ingredientes de calidad, sabores tradicionales nicaragüenses y procesos seguros, ofreciendo una excelente relación calidad-precio.</p></article>
+          <article class="about-card glass" data-aos="fade-up" data-aos-delay="160"><span class="about-card__label">Visión</span><h3>Crecer desde Managua</h3><p>Consolidarnos como una marca reconocida en Managua y posteriormente en toda Nicaragua, ampliando nuestros puntos de distribución y convirtiéndonos en una primera opción para quienes buscan frescura, tradición y confianza.</p></article>
+        </div>
+        <div class="values-grid" aria-label="Valores de POSICLE">
+          <article class="value-card" data-aos="zoom-in" data-aos-delay="0"><span class="value-card__icon" aria-hidden="true">★</span><h3>Calidad</h3><p>Elaboramos productos con altos estándares de sabor, presentación y frescura.</p></article>
+          <article class="value-card" data-aos="zoom-in" data-aos-delay="80"><span class="value-card__icon" aria-hidden="true">✓</span><h3>Higiene</h3><p>Aplicamos prácticas adecuadas de limpieza y manipulación de alimentos.</p></article>
+          <article class="value-card" data-aos="zoom-in" data-aos-delay="160"><span class="value-card__icon" aria-hidden="true">♥</span><h3>Compromiso</h3><p>Trabajamos con dedicación para cumplir expectativas y fortalecer la marca.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section stats" id="estadisticas" aria-labelledby="stats-title">
+      <div class="stats__bg" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section__header section__header--light" data-aos="fade-up">
+          <span class="section__tag section__tag--light">Investigación de mercado</span>
+          <h2 class="section__title" id="stats-title">Managua ya los ama</h2>
+          <p class="section__desc">Datos reales de preferencia del consumidor nicaragüense.</p>
+        </header>
+        <div class="stats-grid">
+          <div class="stat-card glass-dark" data-aos="zoom-in" data-aos-delay="0"><div class="stat-card__chart"><svg class="stat-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="stat-ring__bg" cx="60" cy="60" r="52"/><circle class="stat-ring__fill" cx="60" cy="60" r="52" data-percent="75"/></svg><span class="stat-card__number" data-count="75">0</span><span class="stat-card__suffix">%</span></div><p>Ya consumen heladitos</p></div>
+          <div class="stat-card glass-dark" data-aos="zoom-in" data-aos-delay="100"><div class="stat-card__chart"><svg class="stat-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="stat-ring__bg" cx="60" cy="60" r="52"/><circle class="stat-ring__fill" cx="60" cy="60" r="52" data-percent="62"/></svg><span class="stat-card__number" data-count="62">0</span><span class="stat-card__suffix">%</span></div><p>Comprarían heladitos hoy</p></div>
+          <div class="stat-card glass-dark" data-aos="zoom-in" data-aos-delay="200"><div class="stat-card__chart"><svg class="stat-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="stat-ring__bg" cx="60" cy="60" r="52"/><circle class="stat-ring__fill" cx="60" cy="60" r="52" data-percent="58"/></svg><span class="stat-card__number" data-count="58">0</span><span class="stat-card__suffix">%</span></div><p>Desean recibir promociones</p></div>
+          <div class="stat-card glass-dark" data-aos="zoom-in" data-aos-delay="300"><div class="stat-card__chart"><svg class="stat-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="stat-ring__bg" cx="60" cy="60" r="52"/><circle class="stat-ring__fill" cx="60" cy="60" r="52" data-percent="56"/></svg><span class="stat-card__number" data-count="56">0</span><span class="stat-card__suffix">%</span></div><p>Valoran la atención al cliente</p></div>
+        </div>
+        <div class="stats-bars" data-aos="fade-up" data-aos-delay="200">
+          <h3 class="stats-bars__title">Preferencias del mercado</h3>
+          <div class="progress-item"><div class="progress-item__header"><span>Consumo de heladitos</span><span class="progress-item__value">75%</span></div><div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar__fill" data-width="75"></div></div></div>
+          <div class="progress-item"><div class="progress-item__header"><span>Intención de compra</span><span class="progress-item__value">62%</span></div><div class="progress-bar" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar__fill" data-width="62"></div></div></div>
+          <div class="progress-item"><div class="progress-item__header"><span>Interés en promociones</span><span class="progress-item__value">58%</span></div><div class="progress-bar" role="progressbar" aria-valuenow="58" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar__fill" data-width="58"></div></div></div>
+          <div class="progress-item"><div class="progress-item__header"><span>Atención al cliente</span><span class="progress-item__value">56%</span></div><div class="progress-bar" role="progressbar" aria-valuenow="56" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar__fill" data-width="56"></div></div></div>
+        </div>
+        <div class="stats-channels glass" data-aos="fade-up" data-aos-delay="300">
+          <h3>Canales preferidos de compra</h3>
+          <div class="channels"><span class="channel-tag">📱 WhatsApp</span><span class="channel-tag">💬 Recomendaciones</span><span class="channel-tag">📸 Instagram</span><span class="channel-tag">👍 Facebook</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section promos" id="promociones" aria-labelledby="promos-title">
+      <div class="container">
+        <header class="section__header" data-aos="fade-up">
+          <span class="section__tag">Ofertas</span>
+          <h2 class="section__title" id="promos-title">Promociones que enfrían tu bolsillo</h2>
+        </header>
+        <div class="promos-grid">
+          <article class="promo-card" data-aos="fade-right" data-aos-delay="0"><div class="promo-card__glow"></div><span class="promo-card__label">Más popular</span><h3>5 + 1 Gratis</h3><p>Compra 5 heladitos y recibe 1 completamente gratis. ¡Comparte con amigos!</p><a href="https://wa.me/50589746581?text=Quiero%20la%20promo%205%2B1" class="btn btn--primary" target="_blank" rel="noopener">Aprovechar</a></article>
+          <article class="promo-card promo-card--weekly" data-aos="fade-left" data-aos-delay="200"><div class="promo-card__glow"></div><span class="promo-card__label">Cada semana</span><h3>Promo de la Semana</h3><p>Sabores destacados con precio especial. Síguenos en redes para no perderte ninguna.</p><a href="#contacto" class="btn btn--glass-dark">Ver esta semana</a></article>
+          <article class="promo-card promo-card--family" data-aos="fade-up" data-aos-delay="300"><div class="promo-card__glow"></div><span class="promo-card__label">Familias</span><h3>Combo Familiar</h3><p>Paquete económico para toda la familia. Más heladitos, más ahorro, más diversión.</p><a href="https://wa.me/50589746581?text=Quiero%20el%20combo%20familiar" class="btn btn--primary" target="_blank" rel="noopener">Pedir combo</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experiencia" id="experiencia" aria-labelledby="exp-title">
+      <div class="container">
+        <header class="section__header" data-aos="fade-up"><span class="section__tag">Tu viaje</span><h2 class="section__title" id="exp-title">Experiencia POSICLE</h2><p class="section__desc">De elegir tu sabor a disfrutar la frescura en 4 pasos.</p></header>
+        <ol class="timeline" aria-label="Pasos de la experiencia POSICLE">
+          <li class="timeline__item" data-aos="fade-right" data-aos-delay="0"><div class="timeline__dot"><span>1</span></div><div class="timeline__content glass"><h3>Elegir sabor</h3><p>Explora nuestros 5 sabores tradicionales y elige tu favorito del día.</p></div></li>
+          <li class="timeline__item" data-aos="fade-right" data-aos-delay="150"><div class="timeline__dot"><span>2</span></div><div class="timeline__content glass"><h3>Realizar pedido</h3><p>Escríbenos por WhatsApp o visítanos.</p></div></li>
+          <li class="timeline__item" data-aos="fade-right" data-aos-delay="300"><div class="timeline__dot"><span>3</span></div><div class="timeline__content glass"><h3>Recibir heladito</h3><p>Tu heladito artesanal, bien frío y listo para disfrutar.</p></div></li>
+          <li class="timeline__item" data-aos="fade-right" data-aos-delay="450"><div class="timeline__dot"><span>4</span></div><div class="timeline__content glass"><h3>Disfrutar frescura</h3><p>Rompe el hielo, saborea y comparte la experiencia.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section testimonios" id="testimonios" aria-labelledby="test-title">
+      <div class="container">
+        <header class="section__header" data-aos="fade-up"><span class="section__tag">Opiniones</span><h2 class="section__title" id="test-title">Lo que dice Managua</h2></header>
+        <div class="testimonial-carousel" aria-roledescription="carrusel" aria-label="Testimonios de clientes">
+          <div class="testimonial-track" id="testimonialTrack">
+            <article class="testimonial-card glass" aria-hidden="false"><div class="testimonial-card__avatar" style="--hue: 340" aria-hidden="true">MR</div><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>"El de maní es adictivo. C$10 y refresca el alma."</blockquote><cite>- María Rodríguez</cite></article>
+            <article class="testimonial-card glass" aria-hidden="true"><div class="testimonial-card__avatar" style="--hue: 200" aria-hidden="true">JC</div><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>"Mi familia pide el combo familiar los domingos."</blockquote><cite>- José Castillo</cite></article>
+            <article class="testimonial-card glass" aria-hidden="true"><div class="testimonial-card__avatar" style="--hue: 120" aria-hidden="true">AL</div><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>"Pedí por WhatsApp y en minutos ya estaba disfrutando."</blockquote><cite>- Ana López</cite></article>
+          </div>
+          <div class="carousel-controls"><button class="carousel-btn" id="testPrev" aria-label="Testimonio anterior">‹</button><div class="carousel-dots" id="testDots" role="tablist" aria-label="Seleccionar testimonio"></div><button class="carousel-btn" id="testNext" aria-label="Siguiente testimonio">›</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contacto" id="contacto" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section__header" data-aos="fade-up"><span class="section__tag">Contáctanos</span><h2 class="section__title" id="contact-title">¿Listo para refrescarte?</h2><p class="section__desc">Escríbenos por tu canal favorito. Respondemos rápido.</p></header>
+        <div class="contact-grid">
+          <div class="contact-cards" data-aos="fade-right">
+            <a href="https://wa.me/50589746581" class="contact-card glass" target="_blank" rel="noopener noreferrer"><span class="contact-card__icon contact-card__icon--wa" aria-hidden="true"></span><div><h3>WhatsApp</h3><p>+505 89746581</p></div></a>
+            <a href="https://www.instagram.com/posicleeee?utm_source=qr&igsh=MTlnc2NpdWU4dDFhMA==" class="contact-card glass" target="_blank" rel="noopener noreferrer"><span class="contact-card__icon contact-card__icon--ig" aria-hidden="true"></span><div><h3>Instagram</h3><p>@posicleeee</p></div></a>
+            <a href="https://www.facebook.com/share/1HAmpCZwyL/" class="contact-card glass" target="_blank" rel="noopener noreferrer"><span class="contact-card__icon contact-card__icon--fb" aria-hidden="true"></span><div><h3>Facebook</h3><p>POSICLE Nicaragua</p></div></a>
+            <a href="mailto:posicle2@gmail.com" class="contact-card glass"><span class="contact-card__icon contact-card__icon--email" aria-hidden="true"></span><div><h3>Correo</h3><p>posicle2@gmail.com</p></div></a>
+          </div>
+          <form class="contact-form glass" data-aos="fade-left" aria-label="Formulario de contacto">
+            <div class="form-group"><label for="nombre">Nombre</label><input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required autocomplete="name"></div>
+            <div class="form-group"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" rows="4" placeholder="¿Qué sabores te gustaría pedir?" required></textarea></div>
+            <button type="submit" class="btn btn--primary btn--full">Enviar por WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer__wave" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="logo-placeholder logo-placeholder--footer"><span class="logo-placeholder__icon" aria-hidden="true">🍧</span><span class="logo-placeholder__text">POSICLE</span></div>
+          <p>Heladitos artesanales en bolsa. Tradición nicaragüense, frescura moderna.</p>
+        </div>
+        <nav class="footer__links" aria-label="Enlaces del pie de pagina"><h4>Enlaces</h4><ul><li><a href="#sabores">Sabores</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#promociones">Promociones</a></li><li><a href="#contacto">Contacto</a></li></ul></nav>
+        <div class="footer__social"><h4>Síguenos</h4><div class="social-links"><a href="https://wa.me/50589746581" aria-label="WhatsApp" target="_blank" rel="noopener">WA</a><a href="https://www.instagram.com/posicleeee?utm_source=qr&igsh=MTlnc2NpdWU4dDFhMA==" aria-label="Instagram" target="_blank" rel="noopener">IG</a><a href="https://facebook.com/posicle.ni" aria-label="Facebook" target="_blank" rel="noopener">FB</a></div></div>
+      </div>
+      <div class="footer__bottom"><p>&copy; <span id="year"></span> POSICLE Nicaragua. Todos los derechos reservados.</p><p class="footer__made">Hecho con amor en Managua</p></div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/50589746581?text=Hola%20POSICLE%2C%20quiero%20hacer%20un%20pedido" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+  <button class="back-to-top" id="backToTop" aria-label="Volver al inicio" hidden>↑</button>
+  <script src="script.js" defer></script>
+</body>
+</html>
